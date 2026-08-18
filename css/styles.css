@@ -219,6 +219,37 @@ body.proj-bilstm      { --proj: #22d3ee; --proj-tint: rgba(34,211,238,0.12); }
   .projects-grid { grid-template-columns: 1fr; }
   .project-card.featured { grid-column: span 1; }
 }
+@media (max-width: 480px) {
+  .card-body { padding: 1.25rem 1.25rem 1.4rem; }
+  .card-body .desc { font-size: 0.9rem; }
+  .demo-login { margin-top: 0.9rem; padding: 0.5rem 0.7rem; }
+  .card-actions { margin-top: 1.1rem; gap: 0.5rem; }
+  .card-actions .btn-sm { padding: 0.5rem 0.85rem; font-size: 0.78rem; }
+  .card-media { aspect-ratio: 16/9; }
+  .project-card.featured .card-media { aspect-ratio: 16/9; }
+
+  /* Tags become a single-line, swipeable strip instead of stacking one
+     per row — the standard compact mobile chip pattern. A fade + tiny
+     hint signal there's more to scroll. */
+  .project-card .tag-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, black calc(100% - 22px), transparent 100%);
+  }
+  .project-card .tag-row::-webkit-scrollbar { display: none; }
+  .project-card .tag-row .tag {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.68rem;
+    padding: 0.22rem 0.6rem;
+  }
+}
 
 /* ============================================================
    ABOUT
