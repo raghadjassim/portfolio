@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DjangoForge — Case Study | Raghad Jassim</title>
+<meta name="description" content="DjangoForge: an AI-assisted tool that generates working Django applications from natural-language descriptions." />
+<meta property="og:title" content="DjangoForge — Case Study | Raghad Jassim" />
+<meta property="og:description" content="AI-assisted Django app generation from natural language." />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="proj-djangoforge">
+
+<nav class="nav">
+  <div class="container">
+    <a href="../index.html#top" class="nav-logo"><span class="dot"></span> raghad.dev</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="container">
+    <a href="../index.html#projects" class="cs-back">← All projects</a>
+    <div class="cs-title-row">
+      <div>
+        <span class="card-cat">AI Tooling · LLM Code Generation</span>
+        <h1>DjangoForge</h1>
+        <p class="cs-meta">An LLM-powered software engineering framework that transforms
+        natural-language requirements into fully functional Django applications — routed through
+        a Structured Intermediate Representation (SIR) and scored by an automated,
+        multi-dimension quality evaluator before it's handed back.</p>
+      </div>
+      <div class="cs-actions">
+        <a href="https://djangoforge-production.up.railway.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/DjangoForge" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+    <div class="cs-hero-media">
+      <img src="../assets/projects/django-forge/generated-app.png" alt="DjangoForge generating a flower-agenda Django app from an Arabic prompt, with a live preview" />
+    </div>
+  </div>
+</header>
+
+<div class="container cs-body">
+  <nav class="cs-toc">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Key Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#stack">Technology Stack</a>
+    <a href="#highlights">Engineering Highlights</a>
+    <a href="#results">Results</a>
+  </nav>
+
+  <div>
+    <section id="overview" class="cs-section">
+      <h2>Project Overview</h2>
+      <p>DjangoForge takes a plain-language app description and turns it into a real, runnable
+      Django project. The pipeline is labeled in its own architecture as
+      <strong>NL → SIR → LLM Synthesis → Automated Evaluation → Live Preview / ZIP</strong> —
+      natural language in, a structured intermediate representation in between, multi-file
+      Django code out, automatically scored before it's returned.</p>
+    </section>
+
+    <section id="problem" class="cs-section">
+      <h2>Problem</h2>
+      <p>Scaffolding a new Django app — models, views, URLs, admin registration, migrations,
+      templates — is repetitive groundwork that has to happen before any real feature work can
+      start. Generating that code with an LLM directly from a raw prompt is also unreliable on
+      its own: without structure in between, output quality and consistency vary a lot.
+      DjangoForge targets both problems at once.</p>
+    </section>
+
+    <section id="solution" class="cs-section">
+      <h2>Solution</h2>
+      <p>A prompt box takes a description — typed freely, in English or Arabic, or picked from
+      example prompts like "a task manager with projects and tasks" — and the backend converts it
+      into a structured JSON schema (the SIR) before generating code. The result: full file
+      structure, models, views, URLs, templates, migrations, and seed data, with a live in-browser
+      preview and a one-click <code>.zip</code> download.</p>
+      <figure class="cs-shot">
+        <img src="../assets/projects/django-forge/generator.png" alt="DjangoForge empty state with prompt box and example prompts" loading="lazy" />
+        <figcaption>Prompt interface with example descriptions and file explorer</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="cs-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>NL-to-SIR extraction:</strong> converts an unstructured prompt into a clean
+        JSON schema defining models, fields, view types, and dynamic UI theme.</li>
+        <li><strong>Multilingual input:</strong> free-text prompts including non-English input —
+        the demo shows a full app generated from an Arabic description.</li>
+        <li><strong>Multi-file LLM synthesis:</strong> generates full-stack Django code (models,
+        views, URLs, templates, migrations) alongside a custom visual UI preview matching the
+        prompt's domain.</li>
+        <li><strong>Automated quality evaluation:</strong> every generation is scored across five
+        weighted dimensions before being handed back — see Engineering Highlights.</li>
+        <li><strong>Real-time SSE generation:</strong> built on FastAPI with Server-Sent Events
+        for low-latency streaming instead of a single blocking request.</li>
+        <li><strong>File explorer:</strong> generated projects appear as a real file tree —
+        <code>manage.py</code>, <code>requirements.txt</code>, app folder with
+        <code>models.py</code>, <code>views.py</code>, <code>urls.py</code>, <code>admin.py</code>,
+        migrations, and seed data.</li>
+        <li><strong>Code &amp; Eval tabs:</strong> inspect generated source directly, alongside the
+        evaluation score breakdown for that generation.</li>
+        <li><strong>Download:</strong> export the generated project as a <code>.zip</code>.</li>
+      </ul>
+      <figure class="cs-shot">
+        <img src="../assets/projects/django-forge/generated-app.png" alt="Generated flower_agenda_app with 19 files and a live Arabic-language preview" loading="lazy" />
+        <figcaption>Example: an Arabic prompt generating a 19-file "flower agenda" Django app, with live preview and a 97.3% OQS score</figcaption>
+      </figure>
+    </section>
+
+    <section id="architecture" class="cs-section">
+      <h2>Architecture</h2>
+      <p>A five-stage pipeline:</p>
+      <ul>
+        <li><strong>Natural Language Input</strong> — the user's free-text description.</li>
+        <li><strong>SIR Extraction Engine</strong> — converts the prompt into a Structured
+        Intermediate Representation (a normalized JSON schema of models, fields, and views).</li>
+        <li><strong>LLM Multi-File Synthesizer</strong> — generates models, views, URLs,
+        templates, and a matching UI preview from the SIR.</li>
+        <li><strong>Automated Evaluation Engine</strong> — computes an Overall Quality Score
+        (OQS) across five weighted dimensions.</li>
+        <li><strong>Live Preview &amp; ZIP Output</strong> — renders the generated app in-browser
+        and packages it for download.</li>
+      </ul>
+      <p>The backend is a FastAPI service that calls the Claude API for generation, with
+      Server-Sent Events streaming the response back to a lightweight static frontend.</p>
+    </section>
+
+    <section id="stack" class="cs-section">
+      <h2>Technology Stack</h2>
+      <div class="stack-row">
+        <span class="tag tag--teal">FastAPI (Python)</span>
+        <span class="tag tag--purple">Claude API (LLM synthesis)</span>
+        <span class="tag">Server-Sent Events</span>
+        <span class="tag">Rate Limiting (SlowAPI)</span>
+        <span class="tag tag--green">Django (generation target)</span>
+        <span class="tag tag--cyan">Railway (Hosting)</span>
+      </div>
+    </section>
+
+    <section id="highlights" class="cs-section">
+      <h2>Engineering Highlights</h2>
+      <ul>
+        <li><strong>Structured Intermediate Representation:</strong> rather than generating code
+        directly from a raw prompt, the pipeline passes through a structured JSON schema first —
+        reducing inconsistency in the generated output and giving the synthesizer a
+        well-defined contract to generate against.</li>
+        <li><strong>Five-dimension automated evaluation:</strong> every generated app is scored on
+        Syntax Correctness (30%, via AST parsing across all Python modules), Field &amp; Model
+        Consistency (25%), View Coverage (20%), Template Completeness (15%), and URL Integrity
+        (10%) — a real, if partial, stand-in for the manual code review a generated app would
+        otherwise need.</li>
+        <li><strong>Streamed generation:</strong> built on FastAPI with Server-Sent Events, so
+        multi-file generation streams back progressively instead of leaving the UI blocked on one
+        long request.</li>
+        <li><strong>Rate-limited API surface:</strong> request throttling (SlowAPI) protects the
+        underlying LLM API from abuse on a publicly reachable endpoint.</li>
+        <li><strong>Multilingual generation:</strong> the SIR extraction step accepts prompts in
+        languages other than English, as demonstrated with Arabic input.</li>
+      </ul>
+    </section>
+
+    <section id="results" class="cs-section">
+      <h2>Results</h2>
+      <p>In the demonstrated example, a single Arabic-language prompt ("I want a pink app for
+      a flower agenda") produced a complete 19-file Django application — models, views, URLs,
+      admin config, and seed data — with a working live preview and an Overall Quality Score of
+      <strong>97.3%</strong> from the automated evaluator. No broader benchmark numbers (average
+      OQS across many prompts, generation latency at scale) are published here.</p>
+    </section>
+
+    <section class="cs-section" style="border-bottom:none;">
+      <h2>Links</h2>
+      <div class="cs-actions">
+        <a href="https://djangoforge-production.up.railway.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/DjangoForge" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <span class="fname">Raghad Jassim — Software Engineer</span>
+    <div class="footer-links">
+      <a href="mailto:raghadjassim7@gmail.com">Email</a>
+      <a href="https://github.com/raghadjassim" target="_blank" rel="noopener">GitHub</a>
+      <a href="../index.html#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inventiq — Case Study | Raghad Jassim</title>
+<meta name="description" content="Inventiq: a full-stack inventory and warehouse management platform with decoupled frontend/backend architecture, role-based access, and reporting." />
+<meta property="og:title" content="Inventiq — Case Study | Raghad Jassim" />
+<meta property="og:description" content="A full-stack inventory management platform with decoupled frontend/backend architecture." />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="proj-inventiq">
+
+<nav class="nav">
+  <div class="container">
+    <a href="../index.html#top" class="nav-logo"><span class="dot"></span> raghad.dev</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="container">
+    <a href="../index.html#projects" class="cs-back">← All projects</a>
+    <div class="cs-title-row">
+      <div>
+        <span class="card-cat">Full-Stack · Enterprise Inventory System</span>
+        <h1>Inventiq</h1>
+        <p class="cs-meta">An enterprise-style inventory and procurement system: an ASP.NET Core 8
+        API built on Clean Architecture, paired with a React + TypeScript SPA. Built to mirror how
+        a real internal business system is structured — layered architecture, an auditable
+        inventory ledger, a multi-step purchasing approval workflow, and the operational hardening
+        a system needs before real traffic hits it.</p>
+      </div>
+      <div class="cs-actions">
+        <a href="https://inventiq-frontend.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/inventiq-frontend" target="_blank" rel="noopener" class="btn btn-ghost">Frontend Repo</a>
+        <a href="https://github.com/raghadjassim/inventiq-backend" target="_blank" rel="noopener" class="btn btn-ghost">Backend Repo</a>
+      </div>
+    </div>
+    <div class="cs-hero-media">
+      <img src="../assets/projects/inventiq/dashboard.png" alt="Inventiq dashboard with product, category, supplier, and pending order counts" />
+    </div>
+  </div>
+</header>
+
+<div class="container cs-body">
+  <nav class="cs-toc">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Key Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#stack">Technology Stack</a>
+    <a href="#highlights">Engineering Highlights</a>
+    <a href="#results">Results</a>
+  </nav>
+
+  <div>
+    <section id="overview" class="cs-section">
+      <h2>Project Overview</h2>
+      <p>Inventiq is a full operational tool for tracking products, suppliers, purchase orders,
+      and stock movements — with role-based access across three permission levels (Admin, Manager,
+      Clerk). It's built as two independent, purpose-built services: a REST API and a React SPA
+      that consumes it, each modeled after how a real internal business system is actually
+      structured rather than a single-file CRUD demo.</p>
+    </section>
+
+    <section id="problem" class="cs-section">
+      <h2>Problem</h2>
+      <p>Small operations tracking inventory in spreadsheets lose visibility fast: stock levels
+      drift out of sync, reorder points get missed, purchasing has no approval trail, and there's
+      no single source of truth for what's actually on hand versus what the paperwork says.</p>
+    </section>
+
+    <section id="solution" class="cs-section">
+      <h2>Solution</h2>
+      <p>Inventiq centralizes that operational data behind role-gated screens: live stock counts
+      computed from an append-only transaction ledger (never a stored, driftable number), a
+      purchase-order lifecycle with a real approval chain, and reporting with CSV export — backed
+      by a rate-limited, hardened API rather than an open CRUD surface.</p>
+      <figure class="cs-shot">
+        <img src="../assets/projects/inventiq/login.png" alt="Inventiq sign-in screen" loading="lazy" />
+        <figcaption>Authenticated access — JWT-backed sign in</figcaption>
+      </figure>
+      <div class="demo-login">
+        <span class="demo-login-label">Demo Login</span>
+        <span class="demo-login-row"><code>admin@inventiq.com</code><span class="demo-sep">/</span><code>Admin@12345</code></span>
+      </div>
+    </section>
+
+    <section id="features" class="cs-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Dashboard:</strong> live counts of products, categories, suppliers, and pending
+        orders, plus total inventory value and low-stock alerts.</li>
+        <li><strong>Catalog:</strong> categories with parent/child hierarchy, suppliers, and
+        SKU-level product detail — full CRUD with search, filtering, and pagination.</li>
+        <li><strong>Inventory ledger:</strong> stock in / stock out / manual adjustment, each
+        recorded as an append-only transaction — current stock is always computed, never stored.</li>
+        <li><strong>Purchase orders:</strong> a real approval lifecycle — Draft → Submitted →
+        Approved → (Partially) Received → Received — with partial-receiving support.</li>
+        <li><strong>Reports:</strong> date-ranged inventory and purchase reports with CSV export.</li>
+        <li><strong>Users &amp; roles (Admin only):</strong> role assignment and account
+        activation/deactivation, with two safety rules baked in — an Admin can't strip their own
+        Admin role, and the system always keeps at least one active Admin.</li>
+        <li><strong>Role-aware UI:</strong> every screen shows different available actions for
+        Clerk / Manager / Admin, mirroring the backend's own authorization rules.</li>
+      </ul>
+      <div class="shot-grid">
+        <figure class="cs-shot">
+          <img src="../assets/projects/inventiq/purchase-orders.png" alt="Inventiq purchase orders list with status badges" loading="lazy" />
+          <figcaption>Purchase orders — Draft / Approved / Received lifecycle</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/inventiq/reports.png" alt="Inventiq reports view with date range filter and CSV export" loading="lazy" />
+          <figcaption>Reports — date-ranged, exportable to CSV</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/inventiq/inventory.png" alt="Inventiq inventory tracking view" loading="lazy" />
+          <figcaption>Inventory ledger &amp; stock movement</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/inventiq/users.png" alt="Inventiq user and role management screen" loading="lazy" />
+          <figcaption>Admin-only user &amp; role management</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="architecture" class="cs-section">
+      <h2>Architecture</h2>
+      <p>The backend follows Clean Architecture with dependencies pointing strictly inward:</p>
+      <ul>
+        <li><strong>Inventiq.Domain</strong> — entities, enums, domain exceptions; zero external dependencies.</li>
+        <li><strong>Inventiq.Application</strong> — DTOs, service interfaces/implementations, FluentValidation validators.</li>
+        <li><strong>Inventiq.Infrastructure</strong> — JWT issuing, BCrypt password hashing.</li>
+        <li><strong>Inventiq.Persistence</strong> — EF Core DbContext, entity configurations, repositories, Unit of Work.</li>
+        <li><strong>Inventiq.API</strong> — controllers, middleware, Program.cs, Swagger.</li>
+        <li><strong>Inventiq.Tests</strong> — xUnit + Moq unit tests against Application services, with no database or HTTP host required to run.</li>
+      </ul>
+      <p>The React frontend mirrors this structure on the client: a <code>types/</code> folder maps
+      the backend's DTOs field-for-field (a backend change surfaces as a compile error, not a
+      silent runtime bug), an Axios client with interceptor-based token refresh, and one
+      <code>api/</code> file per backend controller area.</p>
+    </section>
+
+    <section id="stack" class="cs-section">
+      <h2>Technology Stack</h2>
+      <p><strong>Backend</strong></p>
+      <div class="stack-row">
+        <span class="tag tag--purple">ASP.NET Core 8 (C#)</span>
+        <span class="tag tag--purple">Entity Framework Core</span>
+        <span class="tag tag--blue">SQL Server</span>
+        <span class="tag">FluentValidation</span>
+        <span class="tag">JWT Bearer Auth</span>
+        <span class="tag">Serilog</span>
+        <span class="tag">Swagger / Swashbuckle</span>
+        <span class="tag">xUnit + Moq</span>
+      </div>
+      <p style="margin-top:1.2rem;"><strong>Frontend</strong></p>
+      <div class="stack-row">
+        <span class="tag tag--cyan">React 19 + TypeScript</span>
+        <span class="tag">Vite</span>
+        <span class="tag">TanStack Query</span>
+        <span class="tag">React Hook Form + Zod</span>
+        <span class="tag">Axios</span>
+        <span class="tag">Tailwind CSS v4</span>
+      </div>
+    </section>
+
+    <section id="highlights" class="cs-section">
+      <h2>Engineering Highlights</h2>
+      <ul>
+        <li><strong>Stock as a computed value, not a stored column.</strong> Product has no
+        Quantity field — current stock is always <code>SUM(StockIn) − SUM(StockOut) + SUM(Adjustment)</code>
+        over the transaction ledger. This rules out an entire class of race-condition bugs and
+        gives a full audit trail of <em>why</em> a number changed, not just what it is now.</li>
+        <li><strong>Projected reads instead of mapped entities.</strong> Read paths project
+        directly into DTOs inside the LINQ query (<code>.Select(p =&gt; new ProductDto(...))</code>)
+        rather than loading an entity and mapping it afterward — EF Core doesn't load related data
+        unless the query explicitly asks for it, so this avoids silently-blank fields and only
+        pulls the columns actually needed.</li>
+        <li><strong>Explicit transactional commit.</strong> Purchase-order receiving writes to the
+        inventory ledger inside an explicit database transaction that rolls back by default and
+        only commits as the last line of the success path — a partially-failed receive can never
+        leave stock and PO status out of sync.</li>
+        <li><strong>Rotating refresh tokens.</strong> Every refresh marks the old token revoked and
+        chains it via <code>ReplacedByToken</code>, which makes token theft detectable — a revoked
+        token being presented again is a strong compromise signal.</li>
+        <li><strong>Soft deletes throughout</strong> (an <code>IsActive</code> flag) on Products,
+        Categories, and Suppliers, since inventory and purchase-order history reference them and a
+        hard delete would corrupt the ledger.</li>
+        <li><strong>Operational hardening:</strong> per-endpoint rate limiting (tighter on
+        login/register to blunt brute-force attempts), HSTS, standard security headers, and
+        request size limits.</li>
+        <li><strong>Client-side validation mirrors server-side rules.</strong> React Hook Form +
+        Zod validation on the frontend mirrors the backend's FluentValidation rules, so obviously
+        invalid input never reaches the API.</li>
+      </ul>
+    </section>
+
+    <section id="results" class="cs-section">
+      <h2>Results</h2>
+      <p>Inventiq is deployed and publicly reachable as a working demo, seeded with a realistic
+      dataset (18 products across 5 categories, 4 suppliers, 3 purchase orders in different
+      lifecycle stages). No production usage metrics (real customer volume, uptime history) are
+      published here — this is a live, fully functional build, not a claim of commercial scale.</p>
+    </section>
+
+    <section class="cs-section" style="border-bottom:none;">
+      <h2>Links</h2>
+      <div class="cs-actions">
+        <a href="https://inventiq-frontend.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/inventiq-frontend" target="_blank" rel="noopener" class="btn btn-ghost">Frontend Repo</a>
+        <a href="https://github.com/raghadjassim/inventiq-backend" target="_blank" rel="noopener" class="btn btn-ghost">Backend Repo</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <span class="fname">Raghad Jassim — Software Engineer</span>
+    <div class="footer-links">
+      <a href="mailto:raghadjassim7@gmail.com">Email</a>
+      <a href="https://github.com/raghadjassim" target="_blank" rel="noopener">GitHub</a>
+      <a href="../index.html#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

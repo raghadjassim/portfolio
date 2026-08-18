@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BiLSTM Air Quality Forecasting — Case Study | Raghad Jassim</title>
+<meta name="description" content="A Bidirectional LSTM model forecasting air-quality pollutants for Baghdad, served through an interactive results dashboard with full evaluation metrics." />
+<meta property="og:title" content="BiLSTM Air Quality Forecasting — Case Study | Raghad Jassim" />
+<meta property="og:description" content="Applied deep learning for air-quality forecasting, Baghdad region." />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="proj-bilstm">
+
+<nav class="nav">
+  <div class="container">
+    <a href="../index.html#top" class="nav-logo"><span class="dot"></span> raghad.dev</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="container">
+    <a href="../index.html#projects" class="cs-back">← All projects</a>
+    <div class="cs-title-row">
+      <div>
+        <span class="card-cat">Applied ML · Research</span>
+        <h1>BiLSTM Air Quality Forecasting</h1>
+        <p class="cs-meta">An end-to-end ML pipeline using Bidirectional LSTM networks to forecast
+        multi-pollutant air quality from a 5-year NASA dataset for Baghdad, and to compute
+        US-EPA Air Quality Index metrics — with seasonal feature engineering, uncertainty
+        quantification, and a standalone interactive dashboard.</p>
+      </div>
+      <div class="cs-actions">
+        <a href="https://bilstm-air-quality-baghdad.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/bilstm-air-quality-baghdad" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+    <div class="cs-hero-media">
+      <img src="../assets/projects/bilstm/overview.png" alt="BiLSTM air quality dashboard overview with R² and MAPE charts per pollutant" />
+    </div>
+  </div>
+</header>
+
+<div class="container cs-body">
+  <nav class="cs-toc">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Key Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#stack">Technology Stack</a>
+    <a href="#highlights">Engineering Highlights</a>
+    <a href="#results">Results</a>
+  </nav>
+
+  <div>
+    <section id="overview" class="cs-section">
+      <h2>Project Overview</h2>
+      <p>An applied deep-learning research project: a Bidirectional LSTM (BiLSTM) network trained
+      on a 5-year NASA air-quality dataset for Baghdad (2020–2025), forecasting five pollutants —
+      CO, SO₂, SO₄, PM2.5, and NO₂ — and mapping predictions to US-EPA Air Quality Index health
+      categories. Results are served through a standalone, single-file interactive dashboard
+      rather than a static notebook.</p>
+    </section>
+
+    <section id="problem" class="cs-section">
+      <h2>Problem</h2>
+      <p>Air-quality pollutant levels are noisy, seasonal, and interdependent, which makes
+      reliable short- and medium-term forecasting genuinely difficult — small time series make
+      standard train/test splits unreliable, outlier spikes distort ordinary loss functions, and
+      different pollutants respond very differently to the same modeling approach.</p>
+    </section>
+
+    <section id="solution" class="cs-section">
+      <h2>Solution</h2>
+      <p>A BiLSTM sequence model per pollutant, trained with Huber loss for robustness to
+      concentration outliers, circular harmonic (sine/cosine) month encoding to capture
+      seasonality, and walk-forward cross-validation appropriate for a small time series. 95%
+      confidence bounds come from Monte Carlo Dropout. Every result is backed by a full
+      statistical battery — MSE, RMSE, MAE, MAPE, R², Durbin-Watson, Pearson and Spearman
+      correlation — plus ADF/KPSS stationarity testing on the underlying series before modeling.</p>
+    </section>
+
+    <section id="features" class="cs-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Overview:</strong> at-a-glance best-performing pollutant, MAPE, Pearson r, and
+        training configuration (60 epochs, early stopping).</li>
+        <li><strong>Pollutant Predictions:</strong> observed-vs-predicted charts on the held-out
+        test set, per pollutant.</li>
+        <li><strong>AQI Results:</strong> predicted Air Quality Index mapped to US-EPA health
+        categories (Good / Moderate / Unhealthy for Sensitive Groups / Unhealthy), with
+        observed-vs-predicted comparison.</li>
+        <li><strong>12-Month Forecast:</strong> forward-looking pollutant forecasts with
+        Monte-Carlo-Dropout uncertainty bounds and a month-by-month value table.</li>
+        <li><strong>Full Metrics Table:</strong> the complete evaluation matrix for all five
+        pollutants side by side.</li>
+        <li><strong>Stationarity Tests:</strong> ADF and KPSS test results per pollutant, checked
+        before modeling.</li>
+      </ul>
+      <div class="shot-grid">
+        <figure class="cs-shot">
+          <img src="../assets/projects/bilstm/pollutant-predictions.png" alt="NO2 observed vs predicted chart with R², MAPE, MAE, Pearson r, and DW stat" loading="lazy" />
+          <figcaption>NO₂ observed vs. predicted — test set, Apr 2024–Jan 2025</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/bilstm/forecast.png" alt="12-month NO2 forecast chart, Feb 2025 to Jan 2026" loading="lazy" />
+          <figcaption>12-month forecast — NO₂, Feb 2025–Jan 2026</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/bilstm/aqi-results.png" alt="NO2 AQI observed vs predicted with health category bands" loading="lazy" />
+          <figcaption>AQI classification — observed vs. predicted, with health-category bands</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/bilstm/stationarity.png" alt="ADF and KPSS stationarity test results per pollutant" loading="lazy" />
+          <figcaption>Stationarity testing (ADF + KPSS) per pollutant</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="architecture" class="cs-section">
+      <h2>Architecture</h2>
+      <p>A two-script pipeline, run in sequence: <code>airquality_lstm_publication.py</code>
+      handles data loading, stationarity testing, seasonal feature engineering, per-pollutant
+      BiLSTM training/evaluation, and forecasting — writing results out as CSVs and figures.
+      <code>generate_dashboard.py</code> then compiles those outputs into a single standalone
+      HTML5 file with Chart.js, so the dashboard has no server dependency at all — it's a static
+      artifact that happens to be interactive.</p>
+    </section>
+
+    <section id="stack" class="cs-section">
+      <h2>Technology Stack</h2>
+      <div class="stack-row">
+        <span class="tag tag--blue">Python</span>
+        <span class="tag tag--purple">TensorFlow (BiLSTM)</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">statsmodels (ADF / KPSS)</span>
+        <span class="tag">pandas / NumPy</span>
+        <span class="tag">Standalone HTML5 + Chart.js</span>
+      </div>
+    </section>
+
+    <section id="highlights" class="cs-section">
+      <h2>Engineering Highlights</h2>
+      <ul>
+        <li><strong>Huber loss over MSE:</strong> chosen specifically for robustness to
+        concentration outliers in pollutant readings, rather than defaulting to a squared-error
+        loss that outliers would dominate.</li>
+        <li><strong>Seasonal encoding done right:</strong> month is encoded as circular harmonic
+        sine/cosine features rather than a raw integer, so the model doesn't see December and
+        January as maximally far apart.</li>
+        <li><strong>Walk-forward cross-validation:</strong> used instead of a single random
+        train/test split, which matters for a genuinely small time series where a lucky or
+        unlucky split can badly mislead the evaluation.</li>
+        <li><strong>Uncertainty quantification:</strong> 95% confidence bounds on the 12-month
+        forecast come from Monte Carlo Dropout, so the forecast isn't presented as a single
+        false-precision line.</li>
+        <li><strong>Rigorous, honest evaluation:</strong> the dashboard reports full metrics for
+        every pollutant — including the ones where the model underperforms — rather than only
+        showcasing the best result.</li>
+        <li><strong>Standard-compliant AQI:</strong> AQI is computed per US-EPA methodology for
+        NO₂ and CO, with an explicit unit-conversion note in the code for the remaining species
+        (the raw data ships as mol/mol mixing ratios, not the μg/m³ or ppm the standard expects).</li>
+        <li><strong>Zero-dependency delivery:</strong> the dashboard is a single generated HTML
+        file — no backend, no build step — which is also why it deploys as a static Render site
+        with no server-side moving parts to keep running.</li>
+      </ul>
+    </section>
+
+    <section id="results" class="cs-section">
+      <h2>Results</h2>
+      <p>Model performance varies meaningfully by pollutant. NO₂ forecasting performed strongly:
+      <strong>R² = 0.9515</strong>, <strong>MAPE = 1.70%</strong>, <strong>Pearson r = 0.977</strong> on
+      the test set, with the derived NO₂ AQI achieving <strong>0.7% MAPE</strong> and correct
+      health-category classification across all 10 test months. PM2.5 showed moderate fit
+      (<strong>R² = 0.561</strong>), while CO, SO₂, and SO₄ were harder to model reliably in this
+      run (negative R² on the test set — reported transparently rather than omitted).</p>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="num">0.9515</div><div class="lbl">NO₂ R² (test set)</div></div>
+        <div class="metric-card"><div class="num">1.70%</div><div class="lbl">NO₂ MAPE</div></div>
+        <div class="metric-card"><div class="num">0.977</div><div class="lbl">NO₂ Pearson r</div></div>
+        <div class="metric-card"><div class="num">0.561</div><div class="lbl">PM2.5 R²</div></div>
+      </div>
+      <div class="note-box">Reported honestly: CO, SO₂, and SO₄ forecasts underperformed in this
+      run (negative R² on the test set) despite fitting the same architecture — a reminder that
+      not every pollutant responds equally well to the same model, and a clear direction for
+      further work.</div>
+    </section>
+
+    <section class="cs-section" style="border-bottom:none;">
+      <h2>Links</h2>
+      <div class="cs-actions">
+        <a href="https://bilstm-air-quality-baghdad.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/bilstm-air-quality-baghdad" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <span class="fname">Raghad Jassim — Software Engineer</span>
+    <div class="footer-links">
+      <a href="mailto:raghadjassim7@gmail.com">Email</a>
+      <a href="https://github.com/raghadjassim" target="_blank" rel="noopener">GitHub</a>
+      <a href="../index.html#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

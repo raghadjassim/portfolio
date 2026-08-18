@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flowbase — Case Study | Raghad Jassim</title>
+<meta name="description" content="Flowbase: a multi-workspace team collaboration tool with task tracking, a Focus Wall idea board, calendar, and team management." />
+<meta property="og:title" content="Flowbase — Case Study | Raghad Jassim" />
+<meta property="og:description" content="A multi-workspace collaboration tool for teams." />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="proj-flowbase">
+
+<nav class="nav">
+  <div class="container">
+    <a href="../index.html#top" class="nav-logo"><span class="dot"></span> raghad.dev</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="container">
+    <a href="../index.html#projects" class="cs-back">← All projects</a>
+    <div class="cs-title-row">
+      <div>
+        <span class="card-cat">Full-Stack · Team Operating System</span>
+        <h1>Flowbase</h1>
+        <p class="cs-meta">A Django-powered team workspace platform — a dark-themed hub for Kanban
+        task boards, sticky-note brainstorming, calendars, and team collaboration. A real,
+        persistent, multi-user web application, not a single-page demo.</p>
+      </div>
+      <div class="cs-actions">
+        <a href="https://flowbase-c2vm.onrender.com" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/flowbase" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+    <div class="cs-hero-media">
+      <img src="../assets/projects/flowbase/overview.png" alt="Flowbase workspace overview dashboard" />
+    </div>
+  </div>
+</header>
+
+<div class="container cs-body">
+  <nav class="cs-toc">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Key Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#stack">Technology Stack</a>
+    <a href="#highlights">Engineering Highlights</a>
+    <a href="#results">Results</a>
+  </nav>
+
+  <div>
+    <section id="overview" class="cs-section">
+      <h2>Project Overview</h2>
+      <p>Flowbase is a workspace-based collaboration tool for small teams — the kind of tool
+      that sits between a task tracker and a shared notes board. Every user gets a personal
+      workspace on sign-up, can belong to multiple workspaces (personal + team spaces), and
+      switches between them from the sidebar.</p>
+    </section>
+
+    <section id="problem" class="cs-section">
+      <h2>Problem</h2>
+      <p>Small teams often bounce between disconnected tools for tasks, notes, and scheduling.
+      Flowbase's goal is to keep those three close together, scoped to a single workspace,
+      without the overhead of a heavyweight project-management suite.</p>
+    </section>
+
+    <section id="solution" class="cs-section">
+      <h2>Solution</h2>
+      <p>A workspace-first structure built entirely in Django: real authentication, Kanban task
+      boards with drag-and-drop columns, a persistent Focus Wall for loose ideas, a real
+      month-view calendar with notifications, and team management — every sidebar tab is its own
+      Django URL/page, not a single scrolling view.</p>
+      <figure class="cs-shot">
+        <img src="../assets/projects/flowbase/login.png" alt="Flowbase sign-in / sign-up screen" loading="lazy" />
+        <figcaption>Authentication — sign in / sign up, each user gets a personal workspace</figcaption>
+      </figure>
+      <div class="demo-login">
+        <span class="demo-login-label">Demo Login</span>
+        <span class="demo-login-row"><code>test</code><span class="demo-sep">/</span><code>test1234</code></span>
+      </div>
+    </section>
+
+    <section id="features" class="cs-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Real authentication:</strong> sign up / log in / log out with a custom Django
+        User model; every new user automatically gets their own personal workspace.</li>
+        <li><strong>Multi-workspace support:</strong> belong to multiple workspaces, switch from
+        the sidebar, and invite teammates by email.</li>
+        <li><strong>Teams:</strong> group members into teams inside a workspace and quick-assign
+        a whole team to a task.</li>
+        <li><strong>Kanban task boards:</strong> create projects, drag &amp; drop tasks between
+        To do / In progress / Completed, set priority and due dates, assign teammates — saved via
+        AJAX with no page reload.</li>
+        <li><strong>Focus Wall:</strong> a sticky-note board (drag, recolor, delete, auto-rotate)
+        that persists every note's position, color, and text to the database per workspace.</li>
+        <li><strong>Calendar:</strong> a real month-view calendar tied to a workspace, with event
+        invites and notifications for invited teammates.</li>
+        <li><strong>Notifications:</strong> task assignments, event invites, and workspace
+        additions push to a bell-icon dropdown and a dedicated notifications page.</li>
+        <li><strong>Dark / light theme:</strong> instant toggle, preference saved per user.</li>
+      </ul>
+      <div class="shot-grid">
+        <figure class="cs-shot">
+          <img src="../assets/projects/flowbase/focus-wall.png" alt="Flowbase Focus Wall with draggable sticky notes" loading="lazy" />
+          <figcaption>Focus Wall — drag notes, click to write, autosaved per workspace</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/flowbase/team.png" alt="Flowbase team management screen" loading="lazy" />
+          <figcaption>Teams — group members, quick-assign to tasks</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/flowbase/my-tasks.png" alt="Flowbase my tasks view" loading="lazy" />
+          <figcaption>My Tasks</figcaption>
+        </figure>
+        <figure class="cs-shot">
+          <img src="../assets/projects/flowbase/calendar.png" alt="Flowbase calendar view" loading="lazy" />
+          <figcaption>Calendar — month view, event invites &amp; notifications</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="architecture" class="cs-section">
+      <h2>Architecture</h2>
+      <p>A modular Django project, split into focused apps rather than one monolithic app:</p>
+      <ul>
+        <li><strong>accounts</strong> — custom User model, login/signup/settings, theme toggle.</li>
+        <li><strong>workspaces</strong> — Workspace, Membership, Team, Invite, and the dashboard.</li>
+        <li><strong>boards</strong> — Project, Column, Task, Comment: the Kanban logic.</li>
+        <li><strong>stickywall</strong> — the Note model behind the Focus Wall.</li>
+        <li><strong>events</strong> — the Event model behind the Calendar.</li>
+        <li><strong>notifications</strong> — the Notification model and bell dropdown.</li>
+      </ul>
+      <p>Every feature is scoped to a workspace at the data layer, with server-rendered Django
+      templates plus targeted AJAX calls (jQuery / jQuery UI) for drag-and-drop interactions that
+      shouldn't need a full page reload.</p>
+    </section>
+
+    <section id="stack" class="cs-section">
+      <h2>Technology Stack</h2>
+      <div class="stack-row">
+        <span class="tag tag--green">Django 5.1 (Python)</span>
+        <span class="tag tag--blue">PostgreSQL (production) / SQLite (dev)</span>
+        <span class="tag">Django Templates + jQuery / jQuery UI</span>
+        <span class="tag">Gunicorn + Whitenoise</span>
+        <span class="tag tag--cyan">Render (Hosting)</span>
+      </div>
+    </section>
+
+    <section id="highlights" class="cs-section">
+      <h2>Engineering Highlights</h2>
+      <ul>
+        <li><strong>Workspace-scoped data model:</strong> every feature — tasks, notes, calendar,
+        teams — is namespaced under a workspace rather than global, at the model level.</li>
+        <li><strong>App-per-domain structure:</strong> six focused Django apps instead of one
+        monolithic app, each owning its own models, views, and URLs.</li>
+        <li><strong>AJAX where it matters:</strong> Kanban drag-and-drop and Focus Wall edits save
+        without a page reload, while the rest of the app stays simple, server-rendered Django —
+        no SPA framework overhead where it isn't needed.</li>
+        <li><strong>Production-aware persistence:</strong> ships with <code>gunicorn</code>,
+        <code>whitenoise</code>, and <code>dj-database-url</code> so it deploys straight to Render
+        with a provisioned Postgres database — deliberately avoiding SQLite in production, since
+        most hosts wipe the filesystem on redeploy.</li>
+      </ul>
+    </section>
+
+    <section id="results" class="cs-section">
+      <h2>Results</h2>
+      <p>Flowbase is deployed and publicly accessible as a working demo, seeded with a sample
+      workspace, project, tasks, notes, and an event. No production usage metrics are published
+      here.</p>
+    </section>
+
+    <section class="cs-section" style="border-bottom:none;">
+      <h2>Links</h2>
+      <div class="cs-actions">
+        <a href="https://flowbase-c2vm.onrender.com" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        <a href="https://github.com/raghadjassim/flowbase" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <span class="fname">Raghad Jassim — Software Engineer</span>
+    <div class="footer-links">
+      <a href="mailto:raghadjassim7@gmail.com">Email</a>
+      <a href="https://github.com/raghadjassim" target="_blank" rel="noopener">GitHub</a>
+      <a href="../index.html#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
