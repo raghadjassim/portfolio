@@ -138,6 +138,19 @@
 
     <section id="architecture" class="cs-section">
       <h2>Architecture</h2>
+      <div class="arch-diagram">
+        <div class="arch-step">React + TypeScript SPA</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">ASP.NET Core Web API</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Application Layer — DTOs, Services, Validation</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Domain Layer — Entities, Business Rules</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Infrastructure / Persistence — EF Core, JWT, Repositories</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">SQL Server</div>
+      </div>
       <p>The backend follows Clean Architecture with dependencies pointing strictly inward:</p>
       <ul>
         <li><strong>Inventiq.Domain</strong> — entities, enums, domain exceptions; zero external dependencies.</li>

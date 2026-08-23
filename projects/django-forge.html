@@ -125,6 +125,19 @@
 
     <section id="architecture" class="cs-section">
       <h2>Architecture</h2>
+      <div class="arch-diagram">
+        <div class="arch-step">Natural Language Input</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">LLM — Claude API</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Structured Intermediate Representation (SIR)</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Multi-File Code Synthesis — Django Models, Views, URLs, Templates</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Automated Evaluation Engine — Overall Quality Score</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">Live Preview / ZIP Output</div>
+      </div>
       <p>A five-stage pipeline:</p>
       <ul>
         <li><strong>Natural Language Input</strong> — the user's free-text description.</li>

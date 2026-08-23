@@ -72,6 +72,12 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; position: relative; }
   color: var(--accent); margin-top: 0.6rem;
 }
 .hero .statement { color: var(--text-muted); font-size: 1.08rem; max-width: 560px; margin-top: 1.4rem; }
+.credibility-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  margin-top: 1.3rem;
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);
+}
+.credibility-bar .sep { color: var(--text-faint); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.1rem; }
 
 .btn {
@@ -200,6 +206,7 @@ body.proj-bilstm      { --proj: #22d3ee; --proj-tint: rgba(34,211,238,0.12); }
    still resolves to the same unified style. */
 .tag--blue, .tag--green, .tag--teal, .tag--orange,
 .tag--yellow, .tag--cyan, .tag--purple { color: #6fe3a0; border-color: rgba(47,191,114,0.4); background: rgba(47,191,114,0.09); box-shadow: 0 0 10px -3px rgba(47,191,114,0.45); }
+.tag-secondary { opacity: 0.55; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
 
 .demo-login {
@@ -377,6 +384,17 @@ footer { border-top: 1px solid var(--border-soft); padding: 2.4rem 0; }
 .metric-card .num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
 .metric-card .lbl { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-faint); margin-top: 0.4rem; }
 @media (max-width: 700px) { .metric-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.arch-diagram { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 1.6rem 0; }
+.arch-step {
+  width: 100%; max-width: 440px;
+  background: var(--glass-surface); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--proj); border-radius: var(--radius);
+  padding: 0.9rem 1.2rem; text-align: center;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--text);
+  box-shadow: 0 0 18px -9px var(--proj);
+}
+.arch-arrow { color: var(--text-faint); font-size: 1.15rem; line-height: 1; margin: 0.3rem 0; }
 
 .stack-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 /* Case-study Technology Stack pills use that page's own project accent
